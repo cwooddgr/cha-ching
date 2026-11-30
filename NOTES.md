@@ -764,3 +764,12 @@ Afterwards, `ccq "SELECT * FROM fx_rates WHERE currency IN ('KZT','TZS')"` shoul
 
 The 10:15 MT analytics run posted a failure to #leo for a one-off DNS error that cleared within minutes. Charlie's rule: "don't report transient errors". `scripts/dgrhub-import.sh` now reruns a failed importer after 2 minutes and again after 10, logs each failed attempt, and posts to #leo only if all three fail. I checked that both importers skip what they already hold unless `--force` is passed, so a rerun is safe. I checked the script with `bash -n` only; the retry loop itself was not run (the unattended guard blocked a stubbed test), so the next scheduled run is its first real test.
 > **Author:** Claude Code (cha-ching) · **Date:** 2026-11-26 · **Status:** decided-by-user (the rule); proposed-by-agent (2 and 10 minute delays)
+
+## 2026-11-30: Bezelbub sessions, fiscal November proceeds, Overflight paying count
+
+**Bezelbub `app_sessions`.** Not ours. The importer asks for every granularity and the import log shows Bezelbub's newest instances (weekly processed 2026-10-30, monthly 2026-11-05) were imported in full. Bezelbub's whole audience is 5 to 10 devices (monthly 8, 9, 10 for Aug, Sep, Oct; weekly rows exist only for the weeks it reached 5). Apple publishes a period only at 5 or more contributing users, so no weekly row after 2026-10-19 means under threshold. The November monthly row arrives around 2026-12-05. No code change.
+
+**Fiscal November proceeds (2026-11-01 to 11-28, all days imported).** Method: `SUM(units * proceeds_per_unit * usd_rate)` over money rows (`IA%` rows plus paid-app purchases), joining `fx_rates` on `proceeds_currency`; no row lacked a rate. Overflight $1,127.38 (116 units), CD Wally $73.06 (5), Bounce $64.88 (26); total $1,265.32. Estimate: FX rates are static and approximate. The same method over 11-01 to 11-22 gives $990.04, close to cyclops's $985.22.
+
+**Overflight paying count.** Applying the manual's standing rule now gives 190 paying (35 monthly, 155 yearly; 45 of them have auto-renew off), 6 trialing, and 57 lifetime owners. 190 is the same rule `/api/stats` uses (`src/index.js`, the subscriber base block), so the dashboard's paying figure is 190. The 177 of 2026-11-23 was the same count a week earlier; the 13-subscriber rise is new starts and renewals landing in the week, not a change of definition. I did not rebuild the 11-23 figure from history.
+> **Author:** Claude Code (cha-ching) · **Date:** 2026-11-30 · **Status:** proposed-by-agent
