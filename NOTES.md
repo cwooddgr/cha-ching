@@ -773,3 +773,12 @@ The 10:15 MT analytics run posted a failure to #leo for a one-off DNS error that
 
 **Overflight paying count.** Applying the manual's standing rule now gives 190 paying (35 monthly, 155 yearly; 45 of them have auto-renew off), 6 trialing, and 57 lifetime owners. 190 is the same rule `/api/stats` uses (`src/index.js`, the subscriber base block), so the dashboard's paying figure is 190. The 177 of 2026-11-23 was the same count a week earlier; the 13-subscriber rise is new starts and renewals landing in the week, not a change of definition. I did not rebuild the 11-23 figure from history.
 > **Author:** Claude Code (cha-ching) · **Date:** 2026-11-30 · **Status:** proposed-by-agent
+
+## 2026-12-14: why the fiscal-November estimate ran $138 above Apple's report
+
+> **Author:** Claude Code (cha-ching, leo-directed session) · **Date:** 2026-12-14 · **Status:** proposed-by-agent (findings from Apple's FINANCE_DETAIL 2027-02 report, pulled read-only with the cyclops script and the Finance-role key; nothing written to any database)
+
+- Method was not wrong. `sales` counts a sale on its transaction day; Apple's Finance report counts it in the fiscal month it settles in. Overflight lifetime unlocks match to the cent ($475.92 both, 8 units). The gap is Overflight yearly renewals: `sales` has 31 paid units in 11-01 to 11-28, Apple's report has 23 (about $135 of the $140), plus about $5.50 of monthly. Yearly renewals sold in the last week settled after 11-28 and belong to fiscal December; the same method matched cyclops's total to within $5 through 11-22 ($990.04 against $985.22).
+- Bounce is $2.34 to $2.50 apart for the same reason in both directions: Apple's report holds sales from 10-28 to 10-31 (settled in November) and lacks the last few days of November.
+- No fix to the estimate. The deferred amount is not lost; fiscal December's payout will be higher by about the same. The earlier note's Overflight 116 units included free trials, so it is not comparable to Apple's 63 priced units.
+- Lifetime owners: one definition now, in `docs/analyst.md`. 61 owners, 53 paid, 8 comped (`lifetime-free`). The 59 quoted last week is not reproducible from a clean definition; the dashboard has always counted owners as all grants.

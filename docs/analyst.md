@@ -214,6 +214,14 @@ when the time window changes.
 never divide one over an assumed lifespan to manufacture one. Count them
 separately.
 
+**One definition of "lifetime owners"** (2026-12-14; the dashboard already
+works this way): owners are every lifetime entitlement granted, from `sales`
+(`product_type LIKE 'IA%' AND period IS NULL`, `SUM(units)`), comps included.
+Report the split with it: paid (`proceeds_per_unit > 0`) and comped
+(`proceeds_per_unit = 0`, `order_type = 'lifetime-free'`). On 2026-12-14
+Overflight has 61 owners, 53 paid and 8 comped. Never quote a bare "53" or
+"59" without saying which slice it is.
+
 ⚠️ **Count unlocks from `sales`, not from `notifications`.** Notification
 history reaches back only 180 days, which hides 8 of CD Wally's unlocks and
 **all** of Countdowns' behind the cliff. In `sales` they are
@@ -262,6 +270,16 @@ notification-history limit) — don't report a trend that starts at that cliff.
 `sales` has no such cliff for our purposes: DGR Labs' **first revenue of any
 kind was 2026-02**, and Apple returns NOT_FOUND for every earlier report, so
 the sales table holds the complete history of the business.
+
+⚠️ **`sales` runs ahead of Apple's fiscal-month payout.** `sales` dates a
+sale by the day it happened; Apple's Finance report (what is actually paid)
+places it in the fiscal month it *settles* in, usually 0 to 6 days later. Sales
+from roughly the last week of a fiscal month therefore land in the next one.
+Fiscal November 2026 (11-01 to 11-28): `sales` gave $1,265.32, Apple's report
+$1,127.24, and the whole gap is timing (see `NOTES.md`, 2026-12-14). Exchange
+rates are not the cause: lifetime unlocks match to the cent. Use `sales` for
+"what we sold", and expect the payout for a fiscal month to be lower by the
+renewals and sales of its last days, and the next month's higher.
 
 ## The sales table — counting rules
 
