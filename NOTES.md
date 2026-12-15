@@ -1,5 +1,21 @@
 # cha-ching — notes
 
+## No reply to refund consumption requests
+
+> **Author:** Claude Code (coder)
+> **Date:** 2026-12-15
+> **Status:** decided-by-user ("forget it... I'm not gonna punish the rest of my customers just to serve their consent requirements")
+
+`CONSUMPTION_REQUEST` (Slack: "Consumption Info Requested") means a customer
+asked Apple for a refund. Apple decides; developers can't refund. Charlie wanted
+to answer with `refundPreference: GRANT_FULL`, but Send Consumption Information
+rejects any call without `customerConsented: true`, and valid consent means an
+opt-in prompt in each app. Charlie turned that down because it puts a gate in
+front of every customer to serve the few who ask. So we send nothing, and Apple
+decides alone. Through 2026-12-15 there were 6 requests: 3 refunded and 3
+declined. Apple asks about three times, 8 hours apart, then rules. Customers who
+write to support go to reportaproblem.apple.com.
+
 ## YTD window
 
 > **Author:** Claude Code (coder)
