@@ -393,6 +393,8 @@ dashboard's ACTIVE DEVICES panel shows for them.
   (Charlie's call, 2026-10-28; `USAGE_EXCLUDE` in `public/app.js`). The rows
   stay queryable here.
 
+- **Why a small app's rows stop (checked 2026-12-21).** Missing rows for a small app are Apple's threshold, not an import miss. Both Bezelbub and Countdowns are in `analytics_import_log` with their newest instances. Bezelbub's only weekly row since August is the week of 2026-10-19 at 5 devices, and its monthly rows are 10 devices (October) and 6 (November). Countdowns' monthly rows are 6 devices a month through 2026-10-01, its daily rows end 2026-02-06 and weekly 2026-02-23, and it has no November row. An app with a few users gets a monthly row but weekly and daily rows only in periods that reach five. Treat a gap as "under threshold", never zero. The threshold itself comes from Apple's reports documentation as recorded above; I did not re-read the page this session, and the Countdowns November gap is consistent with it but not proven by the data.
+
 **Countdowns sends us no notifications, and that is fine** (found 2026-08-10;
 Charlie's call the same day). Its V2 notification URL is almost certainly unset
 in App Store Connect, but at four lifetime unlocks the revenue isn't worth
